@@ -80,6 +80,8 @@ def body(slide):
 
 if not re.fullmatch(r'[a-z][a-z0-9-]{2,62}',D['id']):raise ValueError('id must be a unique lowercase project slug, 3–63 characters')
 if not D.get('slides'):raise ValueError('At least one slide is required')
+theme=D.get('theme')
+if theme not in (None,'APAC2026'):raise ValueError(f'Unknown deck theme: {theme}')
 
 # Persist generated identities so a page remains the same after rename, reorder or insertion.
 assigned_ids=False
@@ -100,11 +102,14 @@ for i,s in enumerate(D['slides']):
  title=text(s['title']); section=text(s.get('section','开场')); n=f'{i+1:02}'
  header=f'<header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>{text(D.get("brandLabel","HUAWEI CLOUD"))}</span></header>'
  if s['type']=='cover':
-  backgrounds={'原山景':'assets/mountains.jpg','云山':'assets/yunshan.png','金沙':'assets/jinsha.png'}
-  background=s.get('background','原山景')
-  if background not in backgrounds:raise ValueError('Unknown cover background: '+background)
-  image=backgrounds[background]
-  content=header+f'<div class="cover-landscape" style="background-image:linear-gradient(180deg,#f7f9fc 0%,#f7f9fcbd 18%,#f7f9fc00 43%),url(&quot;{image}&quot;)"></div><div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span>{text(s.get("eyebrow","PRODUCT BRIEFING"))}</div><h1>{title}</h1><p class="cover-subtitle">{text(s.get("subtitle",""))}</p><div class="cover-line"></div><p class="cover-english">{text(s.get("tagline","HUAWEI CLOUD"))}</p></div><div class="cover-bottom"><span>PRODUCT BRIEFING</span><span>{text(D.get("brandLabel","HUAWEI CLOUD"))}</span></div>'
+  landscape=''
+  if theme is None:
+   backgrounds={'原山景':'assets/mountains.jpg','云山':'assets/yunshan.png','金沙':'assets/jinsha.png'}
+   background=s.get('background','原山景')
+   if background not in backgrounds:raise ValueError('Unknown cover background: '+background)
+   image=backgrounds[background]
+   landscape=f'<div class="cover-landscape" style="background-image:linear-gradient(180deg,#f7f9fc 0%,#f7f9fcbd 18%,#f7f9fc00 43%),url(&quot;{image}&quot;)"></div>'
+  content=header+landscape+f'<div class="cover-copy"><div class="eyebrow"><span class="red-rule"></span>{text(s.get("eyebrow","PRODUCT BRIEFING"))}</div><h1>{title}</h1><p class="cover-subtitle">{text(s.get("subtitle",""))}</p><div class="cover-line"></div><p class="cover-english">{text(s.get("tagline","HUAWEI CLOUD"))}</p></div><div class="cover-bottom"><span>PRODUCT BRIEFING</span><span>{text(D.get("brandLabel","HUAWEI CLOUD"))}</span></div>'
   cls='cover'
  elif s['type']=='closing':
   thanks=s.get('thanks',{'zh':'','en':'Thank You'})
@@ -127,7 +132,8 @@ for i,s in enumerate(D['slides']):
 config={'id':D['id'],'chapters':chapters}
 (ROOT/'js/config.js').write_text('window.DeckConfig = '+json.dumps(config,ensure_ascii=False)+';\n',encoding='utf-8')
 (ROOT/'js/translations.js').write_text('window.DeckEnglish = '+json.dumps(translations,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
-shell=(ROOT/'content/shell.html').read_text(encoding='utf-8').replace('{{TITLE}}',text(D['title'])).replace('{{SLIDES}}','\n'.join(slides))
+theme_stylesheet='<link rel="stylesheet" href="css/apac2026.css">' if theme=='APAC2026' else ''
+shell=(ROOT/'content/shell.html').read_text(encoding='utf-8').replace('{{TITLE}}',text(D['title'])).replace('{{THEME_STYLESHEET}}',theme_stylesheet).replace('{{SLIDES}}','\n'.join(slides))
 # Document title may itself be bilingual.
 (ROOT/'js/translations.js').write_text('window.DeckEnglish = '+json.dumps(translations,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
 (ROOT/'index.html').write_text(shell,encoding='utf-8')

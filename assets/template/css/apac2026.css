@@ -1,0 +1,38 @@
+.cover {
+  --apac2026-background: url("../assets/apac2026-cover.jpg");
+}
+
+.kit-slide {
+  --apac2026-background: url("../assets/apac2026-content.png");
+}
+
+.cover,
+.kit-slide {
+  background:
+    url("../assets/apac2026-lockup.png") right 33px bottom 15px / 244px auto no-repeat,
+    var(--apac2026-background) center / 100% 100% no-repeat #fff;
+}
+
+.cover .slide-header,
+.cover .cover-bottom {
+  display: none;
+}
+
+.cover .cover-copy {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 160px;
+  text-align: center;
+}
+
+.cover .cover-copy .eyebrow {
+  justify-content: center;
+}
+
+.cover .cover-line {
+  margin-inline: auto;
+}
+
+.kit-slide .slide-footer {
+  right: 304px;
+}

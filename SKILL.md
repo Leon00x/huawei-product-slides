@@ -1,6 +1,6 @@
 ---
 name: huawei-product-slides
-description: Create or update Huawei-branded bilingual HTML product presentations using the bundled reusable canvas, Huawei logo, layouts, lightweight animations, presentation controls, PIN-protected hosting and Cloudflare deployment code. Use when the user wants slides matching this style, a new Huawei product deck, or reuse of the presentation template.
+description: Create or update Huawei-branded bilingual HTML product presentations using reusable layouts, optional APAC2026 event cover and content backgrounds, presentation controls, and deployment code. Use when the user wants a Huawei product deck, the APAC2026 theme, or reuse of the presentation template.
 ---
 
 # 华为产品演示制作
@@ -22,6 +22,7 @@ description: Create or update Huawei-branded bilingual HTML product presentation
 
 - 华为 Logo 使用 `assets/template/assets/huawei-logo.png` 原图，保留比例，禁止重绘或变形。
 - 可选封面：云山（层叠山脊与云海）、金沙（沙丘远山），在 cover 页的 background 字段选择。
+- **APAC2026** 使用 INSPIRE APAC 2026 的原版封面、正文底图和右下角活动标识。用户点名时，初始化命令加 `--theme APAC2026`，或在支持该主题的项目 `content/deck.json` 顶层设置 `"theme": "APAC2026"`。主题同时设置封面和正文底板。
 - 1600×900 / 16:9，白底、华为红 `#c7000b`、深灰正文、细灰分割线，左右 84px 留白。
 - 页头品牌与章节、标题/副标题、正文、页脚；控制条鼠标靠近底部或键盘操作时出现。
 - 默认 2–4 张卡片、3–5 层架构、2 列比较、3–5 个流程节点。内容密集就拆页。

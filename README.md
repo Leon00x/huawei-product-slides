@@ -18,7 +18,7 @@
 
 ## 功能
 
-- **品牌与排版**：华为 Logo、白底与红色强调、16:9 画布、统一页头页脚；可选择云山、金沙和山景封面。
+- **品牌与排版**：华为 Logo、白底与红色强调、16:9 画布、统一页头页脚，支持可选主题和封面。
 - **十类页面**：封面、卡片、指标、分层架构、双列对比、表格、流程、图片、自定义页面及致谢页。
 - **中英双语**：一键切换、英文独立样式、语言偏好记忆，支持双语目录和控件。
 - **演示操作**：键盘翻页、手机滑动、全屏、章节跳转、缩略图目录、页码链接和阅读位置记忆。
@@ -51,6 +51,13 @@ git clone https://github.com/Leon00x/huawei-product-slides.git ~/.agents/skills/
 > 使用 $huawei-product-slides，为产品 X 制作企业客户介绍。包含定位、三项优势、架构、套餐和一个业务案例。中英双语，封面用云山。
 
 可以继续提出页面调整、动画、图片或部署要求。Agent 根据内容生成项目，并执行排版和交互检查。
+
+| 主题或封面 | 应用范围 | 配置方式 | 底图 |
+| --- | --- | --- | --- |
+| 云山 | 封面 | `content/deck.json` 的封面页设置 `"background": "云山"` | [预览](assets/template/assets/yunshan.png) |
+| 金沙 | 封面 | 封面页设置 `"background": "金沙"` | [预览](assets/template/assets/jinsha.png) |
+| 原山景 | 封面 | 封面页设置 `"background": "原山景"` | [预览](assets/template/assets/mountains.jpg) |
+| APAC2026 | INSPIRE APAC 2026 封面、正文底图及活动标识 | `content/deck.json` 顶层设置 `"theme": "APAC2026"`，或初始化时加 `--theme APAC2026` | [封面](assets/template/assets/apac2026-cover.jpg) · [正文](assets/template/assets/apac2026-content.png) |
 
 ## 手动创建项目
 
@@ -104,7 +111,7 @@ python3 -m http.server 8798 --bind 127.0.0.1
 | `npm run build:cloudflare` | `deploy/cloudflare/dist/public/` |
 | `npm run build:sites` | Sites ESM Worker |
 | `npm run deploy:cloudflare` | 发布当前项目到 Cloudflare |
-| `npm run test:browser` | 浏览器检查、截图与 PDF，需要 Playwright 和浏览器 |
+| `npm run test:browser` | 浏览器检查和截图，需要 Playwright 和浏览器 |
 
 Cloudflare 项目需要配置平台授权和 `ACCESS_PIN`。离线文件与纯静态预览可直接打开。详细步骤见 [部署流程](references/deployment.md) 和 [检查与交付](references/validation.md)。
 
