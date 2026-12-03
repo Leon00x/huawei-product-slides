@@ -11,7 +11,7 @@ starter=skill/'assets/starters/blank.json' if args.starter=='blank' else target/
 data=json.loads(starter.read_text(encoding='utf-8'));data['id']=args.id;data['title']={'zh':args.title,'en':args.title_en};data['slides'][0]['title']={'zh':args.title,'en':args.title_en}
 if args.theme:data['theme']=args.theme
 (target/'content/deck.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-config=json.loads((target/'deploy/cloudflare/wrangler.json').read_text());config['name']=args.id
-(target/'deploy/cloudflare/wrangler.json').write_text(json.dumps(config,indent=2)+'\n')
+config=json.loads((target/'deploy/cloudflare/wrangler.json').read_text(encoding='utf-8'));config['name']=args.id
+(target/'deploy/cloudflare/wrangler.json').write_text(json.dumps(config,indent=2)+'\n',encoding='utf-8')
 subprocess.run([sys.executable,str(target/'tools/render.py')],check=True)
 print('Starter ready:',target)
