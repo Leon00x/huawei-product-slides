@@ -30,6 +30,18 @@ python3 scripts/init.py /path/to/my-product-deck \
 
 自定义页面使用 `content/*.html`。生成器写出 `index.html`、`js/config.js` 和 `js/translations.js`。通用致谢页配置可从 `assets/starters/thank-you.json` 复用。
 
+## 云服务图标
+
+画华为云架构图时先查 [图标目录](assets/cloud-icons/README.md) 或 [索引](assets/cloud-icons/index.json)。取图脚本支持完整名称、已有中文名、缩写和图标键。同名项可按图标键指定。
+
+```sh
+python3 scripts/cloud-icons.py list ECS
+python3 scripts/cloud-icons.py copy /path/to/my-product-deck ECS OBS VPC
+python3 scripts/cloud-icons.py --style line copy /path/to/my-product-deck ECS
+```
+
+彩色文件保留完整名称和缩写，例如 `assets/hwc-elastic-cloud-server-ecs.svg`。线框文件名附加 `-line`。将输出的相对路径用于图片页或自定义架构图。采用同一套风格，并在图标旁标注服务名称。图标库来自 [Huawei Cloud LATAM](ASSETS.md#华为云服务图标)。
+
 ## 构建与验证
 
 在生成的演示项目目录检查普通网页。

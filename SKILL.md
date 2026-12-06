@@ -1,6 +1,6 @@
 ---
 name: huawei-product-slides
-description: Create or update Huawei-branded bilingual HTML product presentations using reusable layouts, optional APAC2026 event cover and content backgrounds, presentation controls, and deployment code. Use when the user wants a Huawei product deck, the APAC2026 theme, or reuse of the presentation template.
+description: Create or update Huawei-branded bilingual HTML product presentations using reusable layouts, Huawei Cloud service icons, optional APAC2026 backgrounds, and presentation controls. Use when the user wants a Huawei product deck, cloud architecture slides, the APAC2026 theme, or reuse of the presentation template.
 ---
 
 # 华为产品演示制作
@@ -28,7 +28,7 @@ description: Create or update Huawei-branded bilingual HTML product presentation
 - 默认 2–4 张卡片、3–5 层架构、2 列比较、3–5 个流程节点。内容密集就拆页。
 - 动效用于说明流程与因果。默认淡入和逐步高亮；不自动翻页，不自动轮换阅读中的场景，不增加复杂装饰动画。
 - 可选致谢页使用 closing 布局：纯白背景，左侧大号 Thank You，右侧双语愿景及较大 Huawei Logo；默认不显示中文致谢和愿景小标题；两种语言同时显示，默认不加页头页脚。配置参考 assets/starters/thank-you.json；完整产品演示默认以此收尾，用户另有结束页要求时按其要求。
-- 新产品图标由当前项目提供；包内只保存通用品牌与封面素材。
+- 画华为云架构图时，先按服务全称或缩写查 [图标索引](assets/cloud-icons/index.json)，核对服务后在演示中使用对应 SVG，默认选彩色。同名图元按用途和索引键区分。复制到项目的操作见 [AGENTS.md](AGENTS.md#云服务图标)。
 - 用户是官方演示者时，不擅自添加“公开价格/核对日期/实际以购买页面为准”等模板声明。来源和核对日期写在内部 `docs/content-sources.md`，只保留用户需要呈现的规则、单位和适用范围。
 
 ## 输入与输出

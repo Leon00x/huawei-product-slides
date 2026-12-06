@@ -18,4 +18,10 @@ APAC2026 素材直接提取自用户附件 `INSPIRE APAC PPT Template_Light16x9.
 
 云山和金沙为本次会话生成的封面素材；原始生成图保留在工作区，包内使用稳定文件名。
 
-通用模板提供品牌、封面和 APAC2026 主题素材。新产品的业务截图、图标和二维码由项目提供。
+通用模板提供品牌、封面和 APAC2026 主题素材。业务截图、二维码及图库之外的产品图标由项目提供。
+
+## 华为云服务图标
+
+`assets/cloud-icons/` 收录从 Huawei Cloud LATAM v3.2 图标库提取的 254 个彩色 SVG 和 382 个线框 SVG，覆盖计算、网络、存储、数据库等分类。文件名使用已知的服务全称与缩写，SVG 内容保持原样。彩色为默认风格，线框为上游保留的旧版样式。[来源仓库](https://github.com/huaweicloud-latam/drawio-libraries/tree/52c33aa12fb816a5de403da85067e1c0f039b5be)
+
+按 [图标目录](assets/cloud-icons/README.md) 查名字和缩写，按 [取图操作](AGENTS.md#云服务图标) 放入演示项目。
