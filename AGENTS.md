@@ -1,10 +1,8 @@
 # 维护指南
 
-制作或更新演示稿时，先读 [SKILL.md](SKILL.md)。演示内容和排版分别参考 [内容与组件](references/content-and-components.md) 和 [设计规范](references/design.md)。
+按 [SKILL.md](SKILL.md) 的流程制作演示。以下命令用于安装、生成项目和维护模板。
 
 ## 安装技能
-
-将仓库安装到 Codex 用户技能目录。
 
 ```sh
 git clone https://github.com/Leon00x/huawei-product-slides.git ~/.agents/skills/huawei-product-slides
@@ -14,7 +12,7 @@ git clone https://github.com/Leon00x/huawei-product-slides.git ~/.agents/skills/
 
 ## 初始化与配置
 
-基础生成和构建需要 Node.js 20+ 与 Python 3。在技能仓库目录执行初始化命令。
+在技能库根目录初始化。基础生成和构建需要 Node.js 20+ 与 Python 3。
 
 ```sh
 python3 scripts/init.py /path/to/my-product-deck \
@@ -24,15 +22,11 @@ python3 scripts/init.py /path/to/my-product-deck \
   --starter blank
 ```
 
-`--starter blank` 提供封面和空白正文页。`--starter examples` 提供六页组件示例。新项目用 APAC2026 时，在初始化命令加 `--theme APAC2026`。
-
-在演示项目的 `content/deck.json` 编辑内容。云山、金沙和原山景使用封面页的 `background` 字段，例如 `"background": "云山"`。已包含 APAC2026 主题素材的项目在文件顶层设置 `"theme": "APAC2026"`，再重新构建。
-
-自定义页面使用 `content/*.html`。生成器写出 `index.html`、`js/config.js` 和 `js/translations.js`。通用致谢页配置可从 `assets/starters/thank-you.json` 复用。
+`--starter blank` 提供封面和空白正文页，`--starter examples` 提供六页组件示例。新项目可加 `--theme APAC2026`。初始化会写入项目 ID 和 Worker 名称。已有项目的主题、封面与致谢页用法见 [内容格式与组件](references/content-and-components.md)。
 
 ## 云服务图标
 
-画华为云架构图时先查 [图标目录](assets/cloud-icons/README.md) 或 [索引](assets/cloud-icons/index.json)。取图脚本支持完整名称、已有中文名、缩写和图标键。同名项可按图标键指定。
+按 [云服务图标目录](assets/cloud-icons/README.md) 或 [索引](assets/cloud-icons/index.json) 查完整名称、中文名、缩写或图标键。同名项用图标键指定。
 
 ```sh
 python3 scripts/cloud-icons.py list ECS
@@ -40,11 +34,15 @@ python3 scripts/cloud-icons.py copy /path/to/my-product-deck ECS OBS VPC
 python3 scripts/cloud-icons.py --style line copy /path/to/my-product-deck ECS
 ```
 
-彩色文件保留完整名称和缩写，例如 `assets/hwc-elastic-cloud-server-ecs.svg`。线框文件名附加 `-line`。将输出的相对路径用于图片页或自定义架构图。采用同一套风格，并在图标旁标注服务名称。图标库来自 [Huawei Cloud LATAM](ASSETS.md#华为云服务图标)。
+脚本输出可直接引用的相对路径，例如 `assets/hwc-elastic-cloud-server-ecs.svg`。线框文件名附加 `-line`。
+
+## 产品与硬件图标
+
+在 [产品与硬件图标目录](assets/product-icons/README.md) 查找服务器、昇腾芯片和产品标识。将所选原图复制到演示项目的 `assets/` 后，用图片页或自定义正文引用。
 
 ## 构建与验证
 
-在生成的演示项目目录检查普通网页。
+在演示项目目录运行以下命令。
 
 ```sh
 npm run build
@@ -52,49 +50,65 @@ npm test
 python3 -m http.server 8798 --bind 127.0.0.1
 ```
 
-本地预览为 `http://127.0.0.1:8798/index.html`。另开终端执行 `npm run test:browser` 可检查双语排版并生成截图。浏览器依赖、其他视口和验收步骤见 [检查与交付](references/validation.md)。
-
-## 按需导出
-
-只在用户要求时导出指定格式。日常构建和浏览器检查用于网页预览。导出命令在演示项目目录执行。
-
-```sh
-npm run export:html
-npm run export:pdf -- --lang zh
-npm run export:pdf -- --lang en
-npm run export -- --lang both
-```
-
-默认输出到 `dist/exports/`。可用 `--output-dir "目标目录"` 改变路径，或使用 `--slides "1,3-5,thank-you"` 按页码、范围和稳定页面 ID 选择页面。选页顺序以参数为准，重复页只保留第一次。HTML 和 PDF 均支持选页。
-
-HTML 导出可直接运行。首次导出 PDF 时，按需安装 Playwright 与 Chromium。
+本地预览为 `http://127.0.0.1:8798/index.html`。需要浏览器检查或 PDF 导出且本机缺少相应依赖时安装。
 
 ```sh
 npm install --no-save playwright
 npx playwright install chromium
 ```
 
-已有 Chromium 可用 `--browser-executable` 或 `BROWSER_EXECUTABLE` 指定。`npm run build:offline` 是现有的单文件构建命令，输出到 `dist/offline/presentation.html`。导出验收使用 `npm run test:export:html` 或 `npm run test:export`。
+本地预览服务运行后，另开终端执行浏览器检查。修改页面选择、目录或翻页逻辑时也运行选择检查。
+
+```sh
+npm run test:browser
+npm run test:visibility
+```
+
+预览端口有变更时，用 `DECK_URL` 指定 URL。可设置 `NODE_PATH` 使用已有 Playwright，并用 `BROWSER_EXECUTABLE` 指向已有 Chromium。截图位置和核对项见 [检查与交付](references/validation.md)。
+
+## 按需导出
+
+根据用户指定的格式、语言和页面在演示项目目录执行。
+
+```sh
+npm run export:html
+npm run export:pdf -- --lang zh
+npm run export:pdf -- --lang en
+npm run export -- --lang both
+npm run export:pdf -- --lang en --slides "1,3-5,thank-you"
+node tools/export.cjs --help
+```
+
+输出默认在 `dist/exports/`，可用 `--output-dir "目标目录"` 更改。HTML 和 PDF 可通过 `--slides` 使用页码、范围或稳定页面 ID，按输入顺序去重。PDF 可用 `--browser-executable` 指定 Chromium，中文排版需要系统中文字体。导出验收使用 `npm run test:export:html` 或 `npm run test:export`。单文件构建命令 `npm run build:offline` 的输出为 `dist/offline/presentation.html`。
 
 ## 发布
 
-按用户明确授权的平台和项目发布。Cloudflare 构建输出到 `deploy/cloudflare/dist/public/`，Sites 构建输出 ESM Worker。授权、访问 PIN 与验收细节见 [部署流程](references/deployment.md)。
+确认用户指定的发布平台、项目和已有授权。访问保护与发布验收见 [发布与访问保护](references/deployment.md)。
+
+### Cloudflare
+
+缺少授权时用 `npx wrangler login`。构建输出到 `deploy/cloudflare/dist/public/`。为新 Worker 设置 `ACCESS_PIN`，更新已有 Worker 时复用其 Secret。
 
 ```sh
 npm run build:cloudflare
 npm run test:deployment
-npm run deploy:cloudflare
+npx wrangler secret put ACCESS_PIN --config deploy/cloudflare/wrangler.json
+npx wrangler deploy --config deploy/cloudflare/wrangler.json
 ```
 
-Sites 构建使用 `npm run build:sites`，按对应宿主的流程发布。
+本地 Worker 调试可在 `deploy/cloudflare/.dev.vars` 中设置本地 `ACCESS_PIN` 后执行 `npm run dev:cloudflare`。
+
+### Sites
+
+执行 `npm run build:sites` 生成 `deploy/chatgpt-sites/dist/server/index.js`。使用对应宿主工具提交入口与 Secret，发布指定版本并核对实际访问地址。
 
 ## 维护仓库
 
-`assets/template/` 存放项目模板，`assets/starters/` 存放起始内容，`assets/recipes/` 存放可选组件。模板审计和组件测试在技能仓库根目录运行。
+在技能库根目录运行模板审计和组件测试。
 
 ```sh
 python3 scripts/audit.py
 node --test tests/recipes.test.cjs
 ```
 
-需要刷新仓库演示时，运行 `python3 scripts/build-demo.py`，生成 `demo/index.html` 和 `demo/thank-you.html`。
+需要查看通用样例 HTML 时，执行 `python3 scripts/build-demo.py`。它在 `demo/dist/public/` 生成封面加空白页的 `index.html` 和独立的 `thank-you.html`。

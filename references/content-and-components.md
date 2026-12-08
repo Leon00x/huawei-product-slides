@@ -2,9 +2,7 @@
 
 ## 最少输入
 
-从用户文字整理产品名称、面向对象、主要价值、能力、场景、所需页数和语言。用户只需提供内容；你负责把它转成模板数据。新产品选择新的 ID、目录和 Worker 名称。部署时使用会话中的已授权目标。
-
-`content/deck.json`：
+以下是 `content/deck.json` 的最小示例。
 
 ```json
 {
@@ -30,7 +28,7 @@
 }
 ```
 
-章节的 section 值必须与页面的 section 对应。页码、目录、链接边界和页数按实际 slide 自动计算；生成脚本不把旧项目页数复制进来。
+章节的 `section` 值与页面的 `section` 对应。生成器按页面配置计算页码、目录和跳转边界。
 
 ## 常规组件字段
 
@@ -63,25 +61,20 @@
 
 ## 可选组件 assets/recipes
 
-全部业务内容由当前项目提供，包内没有模型清单、价格、套餐容量、性能指标或旧项目二维码。
-
-- examples.html：通用定价容器、步骤流程和手动场景切换的 DOM 示例；所有正文都是占位文字。
-- pricing-table.js：调用 `DeckPricing.render(container, rows, labels)`。rows 使用 name/input/cacheInput/output；有缓存输入时在 input 右侧增加同字号列，没有缓存输入时省略该列。数值和单位由调用者提供，缺失值显示破折号。
-- scene-controller.js：步骤高亮、暂停、重播、完整显示、离页停止、减少动态效果和打印完整展示。与模板 js/scenes.js 使用相同契约，只加载其中一个。可用于代码检索、知识检索、角色协作和双列案例，具体步骤来自当前内容。
-- scenario-switcher.js：按 data-ops-choice/data-ops-panel 对应值手动切换场景，不自动轮换；流程动效另用 scene-controller.js。
-- recipes.css：通用价格表和场景切换样式；基础流程样式仍来自模板 components.css。
-
-特定业务的 API 交互由项目按需独立实现，不作为通用 Skill 的内置组件。内部来源与核对记录写入新项目 docs/content-sources.md。
+- `examples.html` 提供定价表、步骤流程和手动场景切换的通用正文结构。步骤复用模板已加载的 `js/scenes.js` 和 `css/components.css`。
+- `pricing-table.js` 提供 `DeckPricing.render(container, rows, labels)`。每行包含 `name`、`input`、可选 `cacheInput` 和 `output`。有缓存输入时在输入列后增加等字号的缓存输入列，缺失值显示破折号。
+- `scenario-switcher.js` 按 `data-ops-choice` 和 `data-ops-panel` 的对应值手动切换场景。
+- `recipes.css` 提供定价表和场景切换的样式。
 
 ## 可选封面背景
 
-用户可以直接说“封面用云山”或“封面用金沙”。在 cover 页设置 `"background":"云山"` 或 `"background":"金沙"`。云山为层叠山脊与云海，金沙为沙丘远山；两张均保留左上方标题空间。未指定时沿用原山景，不修改现有在线 PPT。
+在 `cover` 页的 `background` 字段选择云山、金沙或原山景。云山和金沙在左上方预留标题空间。省略字段时使用原山景。
 
 `"theme": "APAC2026"` 是 `deck.json` 的顶层字段。它为封面和正文使用 INSPIRE APAC 2026 原图及活动标识，封面以主题底图为准。封面标题、副标题和正文组件继续使用各页字段填充。
 
 ## 演示页面选择
 
-目录 → 屏蔽页面 → 勾选 → 保存。只保存当前项目的页面 ID 到浏览器本地；键为 `<项目id>-hidden-pages-v1`。刷新及同源标签页继续生效，其他项目、浏览器、设备和域名独立。至少保留一页；取消或关闭目录放弃草稿。屏蔽页仍在目录中，支持恢复全部。导航、章节跳转和当前浏览器打印跳过屏蔽页，原稿页码保留。
+目录以 `<项目id>-hidden-pages-v1` 为键保存屏蔽页 ID，刷新和同源标签页继续生效。至少保留一页，取消或关闭目录会放弃草稿。目录保留屏蔽页，原稿保留页码。
 
 ## 通用致谢页
 
