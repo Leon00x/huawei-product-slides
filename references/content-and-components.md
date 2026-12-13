@@ -45,6 +45,7 @@
 | table | headers: [文字], rows: [[文字]], note | 2–6 列、1–6 行；套餐、容量、价格或对照 |
 | workflow | steps: [{title, body}], result | 3–5 步，自动轻量高亮 |
 | image | image, alt, caption, body | 本地 assets 图片 + 说明；不裁切产品图 |
+| canvas | canvas: {version, elements} | [自由画布](editing.md)，支持双语文本框、图片、图形、连接线、图表、表格和入场动画 |
 | custom | fragment, translations | content/name.html 片段，扩展架构或互动页面 |
 
 数据大小上限用于控制信息密度；短文本可使用上限，长文本仍需要拆页和实测。所有普通文本经过 HTML 转义，不会作为代码执行。

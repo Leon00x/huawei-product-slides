@@ -24,6 +24,28 @@ python3 scripts/init.py /path/to/my-product-deck \
 
 `--starter blank` 提供封面和空白正文页，`--starter examples` 提供六页组件示例。新项目可加 `--theme APAC2026`。初始化会写入项目 ID 和 Worker 名称。已有项目的主题、封面与致谢页用法见 [内容格式与组件](references/content-and-components.md)。
 
+## 本地编辑器
+
+在技能库根目录用 Python 3.9+ 启动，画布渲染还需要 Node.js 20+。参数是受信任的本地项目目录，需要包含 `content/deck.json`、`content/shell.html` 和 `tools/render.py`。服务会执行该项目的渲染脚本。
+
+```sh
+python3 scripts/edit.py /path/to/my-product-deck --port 8799 --open
+```
+
+服务仅监听本机，默认地址为 `http://127.0.0.1:8799/`。在用户本机运行时可用 `--open` 自动打开浏览器。无桌面时省略此选项。端口冲突时可设 `--port 0` 并读取终端输出。用 Ctrl+C 停止。
+
+编辑器支持 Ctrl/⌘+S 保存、Ctrl/⌘+Z 撤销和 Ctrl/⌘+Shift+Z 重做。保存会重建项目网页。首次给兼容的旧项目保存画布时，编辑器会在项目 `tools/render.py` 中接入画布渲染并添加 `tools/canvas.py` 和 `tools/canvas.cjs`。遇到版本冲突先保留当前改稿，再载入最新源文件。详见[编辑约定](references/editing.md)。
+
+### 可编辑 HTML
+
+用户指定可编辑单文件时，在编辑器点「导出可编辑 HTML」。也可在技能库根目录运行下列命令，参数依次为项目和新文件路径。导出使用已保存源码，浏览器按钮可导出当前草稿。
+
+```sh
+python3 scripts/edit_bundle.py /path/to/my-product-deck /path/to/my-product-deck.editable.html
+```
+
+文件包含项目副本、演讲者备注、编辑器、主题和素材库。离线编辑完成后点击「保存副本」下载新文件。普通放映 HTML 与 PDF 继续用后文的按需导出命令。编辑器内置 Moveable 0.53.0 和 Selecto 1.26.3，分发文件包含对应的 MIT 许可证。
+
 ## 云服务图标
 
 按 [云服务图标目录](assets/cloud-icons/README.md) 或 [索引](assets/cloud-icons/index.json) 查完整名称、中文名、缩写或图标键。同名项用图标键指定。
@@ -108,6 +130,7 @@ npx wrangler deploy --config deploy/cloudflare/wrangler.json
 
 ```sh
 python3 scripts/audit.py
+python3 tests/test_editor.py
 node --test tests/recipes.test.cjs
 ```
 

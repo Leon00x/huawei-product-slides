@@ -24,12 +24,13 @@
       record={source,last:value};originals.set(node,record);
     }
     const trim=record.source.trim();
-    const translated=language==='en'?record.source.replace(trim,english(trim)):record.source;
+    const translated=language==='en'?(node.parentElement.getAttribute('data-en-text')??record.source.replace(trim,()=>english(trim))):record.source;
     if(value!==translated)node.nodeValue=translated;
     record.last=translated;
   }
   function localizeElement(el){
     if(!el.getAttribute||el.matches('script,style'))return;
+    if(el.hasAttribute('data-en-text')&&!el.firstChild)el.append(document.createTextNode(''));
     let records=attributes.get(el);if(!records){records={};attributes.set(el,records);}
     for(const name of translatable){
       const value=el.getAttribute(name);if(value===null)continue;

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>本地编辑器 · Huawei Cloud Slides</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/moveable.min.js"></script>
+  <script src="/vendor/selecto.min.js"></script>
+  <script src="/canvas.js"></script>
+  <script type="module" src="/editor.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M7 8h10M7 12h6M12 19v3"/></svg>Slides</div>
+    <span class="divider"></span><strong id="name"></strong><span id="status" role="status"></span>
+    <div class="space"></div>
+    <div class="segment" id="language"><button id="zh" aria-pressed="true">中文</button><button id="en">EN</button></div>
+    <button id="export">导出可编辑 HTML</button>
+    <button id="preview"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8Z"/></svg>预览</button>
+    <button id="save" class="primary" title="Ctrl / ⌘ + S">保存</button>
+  </header>
+  <main>
+    <aside class="rail">
+      <div class="rail-title">幻灯片 <span id="count"></span><div class="space"></div>
+        <button id="add" class="square" title="新增画布页" aria-label="新增画布页"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button>
+      </div>
+      <div id="pages"></div>
+      <div class="page-actions">
+        <button id="copy">复制页</button><button id="remove">删除页</button>
+      </div>
+    </aside>
+    <section class="workspace">
+      <div class="bar">
+        <button class="square" id="undo" title="撤销 (Ctrl / ⌘ + Z)" aria-label="撤销"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h11a5 5 0 0 1 0 10"/></svg></button>
+        <button class="square" id="redo" title="重做" aria-label="重做"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m5-6H9a5 5 0 0 0 0 10"/></svg></button>
+        <span class="divider"></span>
+        <button id="text"><svg viewBox="0 0 24 24"><path d="M4 8V5h16v3m-8-3v14m-4 0h8"/></svg>文本框</button>
+        <button id="image"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4"/><path d="m4 17 4-4 3 3 5-6 5 6"/></svg>图片</button>
+        <button id="assets">素材</button>
+        <select id="insert" aria-label="插入元素">
+          <option value="">＋ 插入</option>
+          <optgroup label="图形"><option value="rect">矩形</option><option value="round">圆角矩形</option>
+          <option value="ellipse">椭圆</option><option value="arrow">箭头</option><option value="connector">连接所选元素</option></optgroup>
+          <optgroup label="数据"><option value="bar">柱状图</option><option value="line">折线图</option><option value="pie">饼图</option><option value="table">表格</option></optgroup>
+        </select>
+        <input hidden type="file" id="file" accept="image/png,image/jpeg,image/webp">
+        <div class="space"></div><button id="minus" title="缩小">−</button><button id="zoom" title="适应窗口"></button><button id="plus" title="放大">＋</button>
+      </div>
+      <div id="desk">
+        <div id="paper">
+          <iframe id="stage" title="编辑画布" tabindex="-1"></iframe>
+          <div id="surface"><div id="box" hidden></div></div>
+        </div>
+      </div>
+      <footer><span id="position"></span><div class="space"></div><span id="hint">单击选择 · 双击编辑文字 · 拖动缩略图排序</span></footer>
+    </section>
+    <aside id="panel">
+      <nav id="tabs"><button id="props">属性</button><button id="layers">图层</button><button id="notes">备注</button></nav>
+      <div id="heading">页面</div>
+      <div id="properties"></div>
+    </aside>
+  </main>
+  <div role="alert" id="error" hidden></div>
+  <dialog id="library">
+    <div class="bar"><strong>华为云素材</strong><div class="space"></div><button id="dismiss">关闭</button></div>
+    <div class="search"><input id="query" placeholder="搜索名称或缩写，例如 ECS" aria-label="搜索素材"><select id="category"><option value="color">彩色图标</option><option value="line">线框图标</option><option value="product">产品与硬件</option></select></div>
+    <div id="gallery"></div>
+  </dialog>
+  <dialog id="show"><button id="speaker">演讲者备注</button><aside id="script" hidden></aside><iframe title="放映预览" id="player" allowfullscreen></iframe><button id="close">退出预览</button></dialog>
+</body>
+</html>

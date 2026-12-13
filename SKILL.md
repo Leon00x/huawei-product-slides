@@ -1,6 +1,6 @@
 ---
 name: huawei-product-slides
-description: Create or update Huawei-branded bilingual HTML presentations with reusable layouts, cloud service icons, product and hardware illustrations, and the optional APAC2026 theme. Use for Huawei product decks, cloud architecture slides, theme previews, or reuse of the presentation template.
+description: Create or update Huawei-branded bilingual HTML presentations with reusable layouts, cloud service icons, product and hardware illustrations, and the optional APAC2026 theme. Use for Huawei product decks, cloud architecture slides, theme previews, local visual editing, offline editable HTML handoff, or reuse of the presentation template.
 ---
 
 # 华为产品演示制作
@@ -18,6 +18,7 @@ description: Create or update Huawei-branded bilingual HTML presentations with r
 
 ## 项目边界
 
+- 用户想亲自改稿、拖动元素或打开编辑器时，在目标项目启动[本地编辑器](AGENTS.md#本地编辑器)。接手编辑后的项目时重新读取源文件，保留页面及画布元素 ID、坐标和双语内容。要求离线编辑时按[可编辑 HTML](AGENTS.md#可编辑-html)导出。自由布局和自定义正文标记见[编辑约定](references/editing.md)。
 - 项目内维护产品文案、价格与指标、截图、二维码、接口和发布配置。通用模板面向新项目，只使用可复用素材和占位示例。
 - 业务内容从内容文件生成 `index.html`、`js/config.js` 和 `js/translations.js`。使用现有命令生成、预览和按需导出。
 - 常规构建和验收只处理网页预览。发布时适配器读取同一份前端源码，凭据通过平台授权和 Secret 管理。

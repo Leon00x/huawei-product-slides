@@ -44,6 +44,7 @@ def bounded(values,low,high,label):
 
 def body(slide):
  kind=slide['type']
+ if kind=='canvas':return ''
  if kind=='cards':
   cards=bounded(slide['cards'],2,4,'cards')
   return '<div class="kit-cards">'+''.join(f'<article class="kit-card"><span class="kit-index">{i+1:02}</span><h3>{text(c["title"])}</h3><p>{text(c["body"])}</p></article>' for i,c in enumerate(cards))+'</div>'
@@ -98,6 +99,10 @@ chapters=[]
 for c in D.get('chapters',[]):chapters.append({'label':source(c['label']),'section':source(c['section'])})
 if len(chapters)>5:raise ValueError('Use at most five navigation chapters')
 slides=[]
+layers={}
+if any(slide.get('canvas') for slide in D['slides']):
+ from canvas import render_layers
+ layers=render_layers(ROOT,D)
 for i,s in enumerate(D['slides']):
  title=text(s['title']); section=text(s.get('section','开场')); n=f'{i+1:02}'
  header=f'<header class="slide-header"><img class="brand" src="assets/huawei-logo.png" alt="HUAWEI"><span>{text(D.get("brandLabel","HUAWEI CLOUD"))}</span></header>'
@@ -127,6 +132,7 @@ for i,s in enumerate(D['slides']):
  else:
   content=header+f'<div class="heading"><div class="eyebrow">{text(s.get("eyebrow","PRODUCT CAPABILITIES"))}</div><h2>{title}</h2><p>{text(s.get("subtitle",""))}</p></div><div class="kit-body">'+body(s)+'</div>'+f'<footer class="slide-footer"><span>{text(s.get("footer",D.get("footer","HUAWEI CLOUD")))}</span><span>{n}</span></footer>'
   cls='kit-slide'
+ content+=layers.get(s['id'],'')
  slides.append(f'<section class="slide {cls}{" active" if i==0 else ""}" data-slide-id="{text(s["id"])}" data-title="{title}" data-section="{section}" aria-label="第 {i+1} 页：{title}">{content}</section>')
 # All source strings were registered before exporting translations.
 config={'id':D['id'],'chapters':chapters}
