@@ -1,8 +1,8 @@
 node_modules/
 dist/
 qa/
-deploy/cloudflare/dist/
-deploy/chatgpt-sites/dist/
+.DS_Store
+*.pyc
 .wrangler/
 .env*
 .dev.vars*

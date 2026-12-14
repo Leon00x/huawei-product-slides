@@ -8,7 +8,7 @@ import re
 
 from edit_project import SKILL, CANVAS, file_in, catalog, build, document
 
-EDITOR = SKILL / 'editor'
+EDITOR = SKILL / 'assets/editor'
 
 
 def data_url(data, mime):

@@ -58,6 +58,6 @@
 
 ## 数据和存储
 
-`editor/model.js` 维护版本化 JSON 文档。顶层 `format` 为 `huawei-product-slides`，`version` 为 1。`deck` 包含项目内容和各页画布。`fragments` 按相对路径保存原始片段与字段值，编辑值优先。`assets` 按项目相对路径映射到 Data URL。本地模式按需从项目读取已有资源。序列化时转义小于号，允许将 JSON 嵌入 HTML 的数据脚本块。`scripts/edit_bundle.py` 打包演示运行时和资源，`editor/portable.js` 负责浏览器端恢复与保存。画布元素由项目构建与离线编辑器共享的 `tools/canvas.cjs` 渲染。
+可编辑文档的 `format` 为 `huawei-product-slides`，`version` 为 1。`deck` 包含页面与画布，`fragments` 按相对路径保存原始片段与编辑值，`assets` 将资源路径映射到 Data URL。
 
-`scripts/edit_project.py` 在临时目录渲染，核对源文件版本后逐文件替换。写入出错时回滚本次替换。项目路径、保存版本、撤销记录和预览地址由本地会话管理。关闭编辑器前先保存修改。
+本地保存前会检查源文件版本。遇到冲突时保留当前窗口，另开窗口载入最新工程，核对并合并改动后再保存。

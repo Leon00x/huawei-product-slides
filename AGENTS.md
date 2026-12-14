@@ -126,7 +126,7 @@ npx wrangler deploy --config deploy/cloudflare/wrangler.json
 
 ## 维护仓库
 
-在技能库根目录运行模板审计和组件测试。
+在技能库根目录检查本地链接、云图标索引、模板与发布默认值，再运行编辑器和组件测试。Git 仓库内还会检查已跟踪的缓存和构建产物。
 
 ```sh
 python3 scripts/audit.py

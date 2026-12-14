@@ -12,4 +12,4 @@
 | CodeArts Agent | [codearts-agent-icon-dark.svg](codearts-agent-icon-dark.svg) | 深色底矢量图标，适合产品入口或 Logo 展示 |
 | AgentArts | [agentarts-icon.svg](agentarts-icon.svg) | 彩色矢量图标，适合产品与方案示意 |
 
-[素材来源](../../ASSETS.md#产品与硬件图标)
+以上素材沿用既有演示中的原图。910B 是与服务器图风格一致的芯片插画，910C 和 950DT 分别来自 `ascend-chip.png` 和 `chip-a5.png`。

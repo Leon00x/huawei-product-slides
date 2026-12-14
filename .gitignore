@@ -5,6 +5,11 @@ __pycache__/
 .env.*
 .dev.vars
 .dev.vars.*
-**/dist/
-**/qa/
+dist/
+qa/
+.DS_Store
+*.pyc
+/assets/template/index.html
+/assets/template/js/config.js
+/assets/template/js/translations.js
 *.zip

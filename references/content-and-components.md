@@ -62,7 +62,7 @@
 
 ## 可选组件 assets/recipes
 
-- `examples.html` 提供定价表、步骤流程和手动场景切换的通用正文结构。步骤复用模板已加载的 `js/scenes.js` 和 `css/components.css`。
+- [examples.html](../assets/recipes/examples.html) 提供定价表和手动场景切换的正文结构。流程页直接使用内置的 `workflow` 组件。
 - `pricing-table.js` 提供 `DeckPricing.render(container, rows, labels)`。每行包含 `name`、`input`、可选 `cacheInput` 和 `output`。有缓存输入时在输入列后增加等字号的缓存输入列，缺失值显示破折号。
 - `scenario-switcher.js` 按 `data-ops-choice` 和 `data-ops-panel` 的对应值手动切换场景。
 - `recipes.css` 提供定价表和场景切换的样式。

@@ -12,8 +12,8 @@ import threading
 from urllib.parse import urlsplit
 import webbrowser
 
-from edit_project import CANVAS, Conflict, DECK, SKILL, build, document, file_in
-from edit_bundle import library_data, package
+from edit_project import CANVAS, Conflict, DECK, build, document, file_in
+from edit_bundle import EDITOR, library_data, package
 
 
 class Editor(BaseHTTPRequestHandler):
@@ -77,7 +77,7 @@ class Editor(BaseHTTPRequestHandler):
                 return self.reply(200, CANVAS.with_suffix('.cjs').read_bytes(), 'text/javascript')
             if name in ('index.html', 'style.css', 'editor.js', 'model.js', 'portable.js', 'selection.js',
                         'vendor/moveable.min.js', 'vendor/selecto.min.js'):
-                path = SKILL / 'editor' / name
+                path = EDITOR / name
                 data = path.read_bytes()
             else:
                 match = re.fullmatch(r'draft/([a-f0-9]+)/((?:assets|css|js)/[\w./-]+|index\.html)', name)

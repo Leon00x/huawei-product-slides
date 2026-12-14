@@ -8,9 +8,12 @@ if target.exists():p.error('Destination already exists; choose a new folder')
 skill=Path(__file__).resolve().parent.parent
 shutil.copytree(skill/'assets/template',target,ignore=shutil.ignore_patterns(
     'dist', 'qa', '__pycache__', 'node_modules', '.wrangler', '.openai', '.env*',
-    '.dev.vars*', 'index.html', 'config.js', 'translations.js',
+    '.dev.vars*', '.DS_Store', '*.pyc', 'index.html', 'config.js', 'translations.js',
 ))
-starter=skill/'assets/starters/blank.json' if args.starter=='blank' else target/'content/deck.json'
+starter=target/'content/deck.json'
+if args.starter=='blank':
+    starter=skill/'assets/starters/blank.json'
+    (target/'content/blank.html').touch()
 data=json.loads(starter.read_text(encoding='utf-8'));data['id']=args.id;data['title']={'zh':args.title,'en':args.title_en};data['slides'][0]['title']={'zh':args.title,'en':args.title_en}
 if args.theme:data['theme']=args.theme
 (target/'content/deck.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

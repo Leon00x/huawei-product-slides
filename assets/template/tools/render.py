@@ -134,10 +134,8 @@ for i,s in enumerate(D['slides']):
   cls='kit-slide'
  content+=layers.get(s['id'],'')
  slides.append(f'<section class="slide {cls}{" active" if i==0 else ""}" data-slide-id="{text(s["id"])}" data-title="{title}" data-section="{section}" aria-label="第 {i+1} 页：{title}">{content}</section>')
-# All source strings were registered before exporting translations.
 config={'id':D['id'],'chapters':chapters}
 (ROOT/'js/config.js').write_text('window.DeckConfig = '+json.dumps(config,ensure_ascii=False)+';\n',encoding='utf-8')
-(ROOT/'js/translations.js').write_text('window.DeckEnglish = '+json.dumps(translations,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
 theme_stylesheet='<link rel="stylesheet" href="css/apac2026.css">' if theme=='APAC2026' else ''
 shell=(ROOT/'content/shell.html').read_text(encoding='utf-8').replace('{{TITLE}}',text(D['title'])).replace('{{THEME_STYLESHEET}}',theme_stylesheet).replace('{{SLIDES}}','\n'.join(slides))
 # Document title may itself be bilingual.
