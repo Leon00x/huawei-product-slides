@@ -22,7 +22,7 @@ python3 scripts/init.py /path/to/my-product-deck \
   --starter blank
 ```
 
-`--starter blank` 提供封面和空白正文页，`--starter examples` 提供六页组件示例。新项目可加 `--theme APAC2026`。初始化会写入项目 ID 和 Worker 名称。已有项目的主题、封面与致谢页用法见 [内容格式与组件](references/content-and-components.md)。
+`--starter blank` 提供封面和空白正文页，`--starter examples` 提供六页组件示例。新项目可加 `--theme APAC2026` 或 `--theme 码道科技风`（等同 `--theme CODEARTS-TECH`）。码道科技风新稿预置致谢页。初始化会写入项目 ID 和 Worker 名称。已有项目的主题、封面与致谢页用法见 [内容格式与组件](references/content-and-components.md)。
 
 ## 本地编辑器
 
@@ -126,11 +126,12 @@ npx wrangler deploy --config deploy/cloudflare/wrangler.json
 
 ## 维护仓库
 
-在技能库根目录检查本地链接、云图标索引、模板与发布默认值，再运行编辑器和组件测试。Git 仓库内还会检查已跟踪的缓存和构建产物。
+在技能库根目录检查本地链接、云图标索引、模板与发布默认值，再运行主题、编辑器和组件测试。Git 仓库内还会检查已跟踪的缓存和构建产物。
 
 ```sh
 python3 scripts/audit.py
 python3 tests/test_editor.py
+python3 tests/test_themes.py
 node --test tests/recipes.test.cjs
 ```
 

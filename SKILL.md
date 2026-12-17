@@ -1,6 +1,6 @@
 ---
 name: huawei-product-slides
-description: Create, edit, or export Huawei-branded bilingual HTML slide decks. Use for Huawei product presentations, Huawei Cloud architecture diagrams with service icons, APAC2026 slides, local visual editing of these projects, and offline editable HTML handoff.
+description: Create, edit, or export Huawei-branded bilingual HTML slide decks. Use for Huawei product presentations, Huawei Cloud architecture diagrams with service icons, APAC2026 and CodeArts tech-themed slides, local visual editing of these projects, and offline editable HTML handoff.
 ---
 
 # 华为产品演示制作
@@ -8,7 +8,7 @@ description: Create, edit, or export Huawei-branded bilingual HTML slide decks. 
 ## 新建与改稿
 
 1. 根据受众、目标和材料组织内容。未经核实的价格、指标和功能用占位符标明，在项目 `docs/content-sources.md` 记录来源、适用条件和核对日期。
-2. 新建演示时用独立目录和唯一项目 ID，按需选择空白页、组件示例或 APAC2026 主题。已有项目先重读源文件，保留页面与画布元素的 ID、坐标和双语内容。[初始化与配置](AGENTS.md#初始化与配置)
+2. 新建演示时用独立目录和唯一项目 ID，按需选择空白页或组件示例；按需选 APAC2026 或码道科技风（`--theme 码道科技风`）。已有项目先重读源文件，保留页面与画布元素的 ID、坐标和双语内容。[初始化与配置](AGENTS.md#初始化与配置)
 3. 编辑 `content/deck.json` 和 `content/*.html`，由构建脚本生成网页。优先用内置组件，完整产品演示默认以致谢页收尾。产品文案、截图和发布配置留在对应项目。[内容格式与组件](references/content-and-components.md)
 4. 使用 16:9 画布和原比例 Huawei Logo。按服务全称或缩写查找云图标，同一张架构图默认统一使用彩色 SVG。[设计规范](references/design.md) · [取图命令](AGENTS.md#云服务图标) · [产品与硬件图标](assets/product-icons/README.md)
 

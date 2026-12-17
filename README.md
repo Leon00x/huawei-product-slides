@@ -43,6 +43,9 @@
 | 金沙 | 封面 | [查看底图](assets/template/assets/jinsha.png) |
 | 原山景 | 封面 | [查看底图](assets/template/assets/mountains.jpg) |
 | APAC2026 | INSPIRE APAC 2026 封面、正文底图及活动标识 | [封面](assets/template/assets/apac2026-cover.jpg) · [正文](assets/template/assets/apac2026-content.png) |
+| **码道科技风** | 黑紫底、淡紫强调、3D 研发工作室封面、深色正文和简洁致谢 | [三页预览](assets/starters/codearts-tech-preview.jpg) |
+
+使用示例：「用 **码道科技风** 做一份中英双语 CodeArts Agent 演示。」新项目用 `--theme 码道科技风`，或在新版模板的 `content/deck.json` 顶层设置 `"theme": "CODEARTS-TECH"`。新建该主题的演示会自带致谢页；不选主题仍使用默认白底。
 
 ## 选择本次演示的页面
 

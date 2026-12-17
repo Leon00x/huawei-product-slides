@@ -1,0 +1,111 @@
+/* 码道科技风: CodeArts studio palette, applied only when this sheet is loaded. */
+:root {
+  color-scheme: dark;
+  --codearts-canvas: #08070d;
+  --codearts-base: #100e17;
+  --codearts-panel: #181622;
+  --codearts-card: #252132;
+  --codearts-active: #332841;
+  --codearts-art: url('../assets/codearts-tech-cover.jpg');
+  /* Map the shared component tokens to the studio palette. */
+  --red: #c6acff;
+  --ink: #f5f2fc;
+  --muted: #bdb6cf;
+  --line: #3e374d;
+  --paper: var(--codearts-base);
+}
+body, body:fullscreen { background: var(--codearts-canvas); }
+#deck { background: var(--paper); box-shadow: 0 14px 64px #0008; }
+.slide { background: var(--paper); color: var(--ink); }
+.slide-header > span:not(.brand), .slide-footer, .heading > p { color: var(--muted); }
+.slide-footer > span:last-child { color: var(--red); }
+
+/* Preserve the source lockup proportions and leave the Huawei flower red. */
+.codearts-logo { display: inline-grid; }
+.codearts-logo img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.codearts-logo img:first-child { clip-path: inset(0 69.5% 0 0); }
+.codearts-logo img + img { clip-path: inset(0 0 0 30.5%); filter: brightness(0) invert(.965); }
+
+.cover {
+  background:
+    linear-gradient(90deg, var(--paper) 0%, #100e17db 27%, #100e1770 42%, #100e1700 61%),
+    linear-gradient(0deg, #100e17a0, #100e1700 28%),
+    var(--codearts-art) center / cover no-repeat var(--paper);
+}
+.cover .slide-header { height: 132px; align-items: flex-end; }
+.cover .slide-header > span:not(.brand) { display: none; }
+.cover .brand { width: 149px; }
+.cover .cover-copy { position: absolute; left: 84px; top: 31.5%; width: 704px; margin: 0; }
+.cover .cover-copy .eyebrow { color: var(--red); gap: 14px; font-size: 17px; font-weight: 700; }
+.cover .red-rule { width: 30px; height: 2px; }
+.cover h1, .english-deck .cover h1 {
+  margin: 22px 0 0; color: var(--ink); font-size: 90px; font-weight: 700;
+  line-height: 1.04; letter-spacing: -.052em;
+}
+.cover .cover-subtitle, .english-deck .cover .cover-subtitle {
+  margin: 20px 0 0; color: var(--red); font-size: 70px; font-weight: 700;
+  line-height: 1.14; letter-spacing: .005em; text-wrap: balance;
+}
+.english-deck .cover .cover-subtitle { font-size: 60px; letter-spacing: -.026em; }
+.cover .cover-english { margin: 28px 0 0; color: var(--muted); font-size: 26px; letter-spacing: 0; }
+.cover .cover-line { display: none; }
+.cover .cover-bottom {
+  bottom: 54px; left: 84px; right: auto; width: 480px; justify-content: flex-start;
+  gap: 12px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted);
+  font-size: 14px; text-shadow: none;
+}
+.cover .cover-bottom span:first-child { order: 2; }
+.cover .cover-bottom span:first-child::before { content: '/'; margin-right: 12px; }
+
+.kit-slide { isolation: isolate; }
+.kit-slide::before {
+  content: ''; position: absolute; inset: 0 0 auto auto; z-index: -1;
+  width: 830px; height: 275px; pointer-events: none; opacity: .48;
+  background:
+    linear-gradient(0deg, var(--paper), #100e1700 85%),
+    linear-gradient(90deg, var(--paper), #100e1700 77%),
+    var(--codearts-art) right 47% / cover no-repeat;
+}
+.kit-slide .slide-header { border-bottom-color: var(--line); }
+.kit-slide .heading h2 { color: var(--ink); font-weight: 700; }
+.kit-card, .kit-compare article, .kit-flow article, .kit-layer, .kit-image aside {
+  background: var(--codearts-panel); border-radius: 12px;
+}
+.kit-card:nth-child(2), .kit-compare article:first-child, .kit-flow .flow-current, .kit-note {
+  background: var(--codearts-active);
+}
+.kit-layer h3, .kit-layer > div > span, .kit-table th { background: var(--codearts-card); }
+.kit-table tbody tr:nth-child(even) { background: var(--codearts-panel); }
+.kit-note, .kit-flow article + article::before { color: var(--muted); }
+.kit-toolbar button { background: var(--codearts-card); border-color: var(--line); color: var(--ink); }
+.kit-toolbar button:hover { background: var(--codearts-active); }
+
+.closing-slide { background: var(--paper); }
+.closing-greeting h1, .closing-vision-zh { color: var(--ink); }
+.closing-greeting p { color: var(--red); }
+.closing-vision-en, .closing-vision-label { color: var(--muted); }
+
+.controls, body:fullscreen .controls, dialog {
+  background: var(--codearts-panel); border-color: var(--line); color: var(--ink);
+}
+.controls :is(button, #page-counter, #page-counter span), #close-overview { color: var(--muted); }
+.controls :is(button, #page-counter):hover { color: var(--ink); background: var(--codearts-active); }
+.controls :is(.control-divider, .progress-track) { background: var(--line); }
+.controls #progress { background: var(--red); }
+.chapter-nav a { color: var(--muted); }
+.chapter-nav a:is(.current, :hover) { background: var(--codearts-active); color: var(--red); }
+.chapter-nav a.current::after { background: var(--red); }
+.chapter-nav small { color: var(--muted); }
+.thumbnail, .thumbnail-preview, .overview-setting-button, .thumbnail-selection {
+  background: var(--codearts-card); border-color: var(--line); color: var(--ink);
+}
+.thumbnail-caption, .overview-toolbar { border-color: var(--line); color: var(--muted); }
+.thumbnail-caption b, .thumbnail.current .thumbnail-caption b { color: var(--red); }
+.thumbnail-selected, .thumbnail-selection-box { background: var(--codearts-panel); }
+.thumbnail.is-selected .thumbnail-selection-box, .overview-setting-button.primary {
+  background: var(--red); border-color: var(--red); color: var(--codearts-base);
+}
+.thumbnail-preview .kit-flow article { background: var(--codearts-panel); }
+@media print {
+  .kit-flow article { background: var(--codearts-panel); }
+}

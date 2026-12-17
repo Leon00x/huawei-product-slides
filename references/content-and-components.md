@@ -37,7 +37,7 @@
 | 类型 | 内容字段 | 容量和用途 |
 | --- | --- | --- |
 | cover | title, eyebrow, subtitle, tagline, background | 产品名称 + 一句话定位；background 可选云山、金沙、原山景 |
-| closing | thanks: {zh,en}, visionLabel, vision: {zh,en}, logo, motion | 纯白致谢页；左侧致谢，右侧中英愿景与较大 Logo；motion 为 fade 或 none |
+| closing | thanks: {zh,en}, visionLabel, vision: {zh,en}, logo, motion | 纯色致谢页（默认白底）；左侧致谢，右侧中英愿景与较大 Logo；motion 为 fade 或 none |
 | cards | cards: [{title, body}] | 2–4 个价值或能力 |
 | metrics | metrics: [{value, label, body}] | 2–4 个面向客户的指标，写明单位和条件 |
 | architecture | layers: [{label, items: [文字]}] | 3–5 层，每层 1–4 个模块 |
@@ -72,6 +72,8 @@
 在 `cover` 页的 `background` 字段选择云山、金沙或原山景。云山和金沙在左上方预留标题空间。省略字段时使用原山景。
 
 `"theme": "APAC2026"` 是 `deck.json` 的顶层字段。它为封面和正文使用 INSPIRE APAC 2026 原图及活动标识，封面以主题底图为准。封面标题、副标题和正文组件继续使用各页字段填充。
+
+`"theme": "CODEARTS-TECH"`（码道科技风）使用黑紫底、淡紫强调、3D 研发工作室封面与深色内容组件。封面的 `title` 是白色产品名，`subtitle` 是淡紫色主张，`tagline` 是小号说明，均可写成中英双语字段；`background` 不覆盖主题底图。新建项目会添加通用 `closing`；给既有项目切换主题时不改页序或自行加页，需要致谢时将通用收尾页加到末尾。老项目如未包含该主题，应先更新模板的生成器、shell、CSS 及封面素材，再重新构建，不覆盖已有内容。
 
 ## 演示页面选择
 

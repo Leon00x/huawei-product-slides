@@ -21,6 +21,10 @@
 
 封面、正文底图和活动标识取自 `INSPIRE APAC PPT Template_Light16x9.pptx`，分别对应 `image3.jpg`、`image1.png`、`image2.png`。
 
+## 码道科技风
+
+使用 `#100e17` 深紫黑背景、`#c6acff` 淡紫强调、`#f5f2fc` 标题与 `#bdb6cf` 次要文案。封面左侧排版、右侧为 3D 研发工作室；正文只在右上保留低对比度背景，卡片、数据表、流程与架构使用深色面板。风格参考 CodeArts FastCRM 的深色演示页，不带入该演示的业务文案或录屏。致谢沿用左右布局与中英双语愿景，只换深色配色，不加插画或页脚。
+
 ## Logo 与图片
 
 - [Huawei Logo](../assets/template/assets/huawei-logo.png) 和原山景沿用[模板初始版本](https://github.com/Leon00x/huawei-product-slides/commit/04e8bc1)，云山和金沙为模板制作。保留 Logo 的透明区域、宽高比和留白。
